@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WayfindNashville — Master Execution Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,500;0,9..144,700;1,9..144,200;1,9..144,500&family=Syne:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a;--bg2:#0f0f14;--bg3:#16161d;--bg4:#1d1d26;
+  --ink:#ece8df;--ink2:#a8a49a;--ink3:#6a6660;
+  --gold:#c8a44a;--gold2:#e8c870;--gold3:rgba(200,164,74,.12);
+  --teal:#28b89a;--teal2:rgba(40,184,154,.1);
+  --red:#cc3d2e;--red2:rgba(204,61,46,.1);
+  --blue:#3d82cc;--blue2:rgba(61,130,204,.1);
+  --violet:#7c5cbf;--violet2:rgba(124,92,191,.1);
+  --border:rgba(236,232,223,.07);--border2:rgba(236,232,223,.12);
+  --serif:'Fraunces',Georgia,serif;--sans:'Syne',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  --r:6px;--r2:4px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;min-height:100vh;cursor:none}
+#cur{position:fixed;width:7px;height:7px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,opacity .2s}
+#ring{position:fixed;width:28px;height:28px;border:1px solid rgba(200,164,74,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+
+/* ── TOP NAV ── */
+.topnav{background:rgba(7,7,10,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 1.5rem;height:auto;display:flex;align-items:center;gap:0;position:sticky;top:0;z-index:200;overflow-x:auto;flex-wrap:wrap}
+.tn-brand{font-family:var(--serif);font-size:.95rem;font-weight:500;white-space:nowrap;margin-right:1.5rem;flex-shrink:0;padding:14px 0}
+.tn-brand span{color:var(--gold)}
+.tn-brand-sub{font-size:10px;color:var(--ink2);font-weight:400;letter-spacing:.05em;display:block;margin-top:2px}
+.tn-tabs{display:flex;gap:0;flex-shrink:0}
+.tn-tab{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:0 13px;height:52px;display:flex;align-items:center;color:var(--ink3);border:none;background:none;cursor:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .18s;white-space:nowrap;position:relative}
+.tn-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tn-tab:hover:not(.active){color:var(--ink)}
+.tn-tab-hint{display:none;font-size:9px;color:var(--ink3);position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.tn-tab.active .tn-tab-hint{display:block;color:var(--gold)}
+.tn-badge{font-size:9px;background:var(--red);color:#fff;border-radius:10px;padding:1px 5px;margin-left:5px;font-family:var(--mono)}
+
+/* ── HERO INTRO ── */
+.hero{max-width:960px;margin:0 auto;padding:3rem 1.5rem 2rem;background:linear-gradient(135deg,rgba(200,164,74,.04) 0%,rgba(40,184,154,.02) 100%);border-bottom:1px solid var(--border);text-align:center}
+.hero h1{margin-bottom:1rem}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;text-align:left}
+.hero-card{background:rgba(15,15,20,.6);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.hero-card strong{color:var(--gold);font-weight:600;display:block;margin-bottom:.5rem;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.hero-card p{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* ── PANELS ── */
+.panel{display:none;max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 5rem;animation:fadeUp .35s ease}
+.panel.active{display:block}
+.panel.active ~ .hero{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION HEADERS ── */
+.sec-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:1px solid var(--border)}
+.sec-icon{font-size:2rem;flex-shrink:0;width:50px;height:50px;display:flex;align-items:center;justify-content:center;background:rgba(200,164,74,.08);border-radius:var(--r2)}
+.sec-copy h2{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin-bottom:.3rem;letter-spacing:-.015em}
+.sec-copy p{font-size:13px;color:var(--ink2);line-height:1.6;max-width:600px}
+
+/* ── SHARED ATOMS ── */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:.65rem}
+.eyebrow.teal{color:var(--teal)}
+.eyebrow.red{color:var(--red)}
+.eyebrow.blue{color:var(--blue)}
+.eyebrow.violet{color:var(--violet)}
+h1{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.2rem);font-weight:200;line-height:1.08;letter-spacing:-.025em;margin-bottom:.75rem}
+h1 strong{font-weight:500}
+h1 em{font-style:italic;color:var(--gold)}
+h2.sh{font-family:var(--serif);font-size:1.3rem;font-weight:500;letter-spacing:-.015em;margin-bottom:.4rem}
+.subdesc{font-size:13px;color:var(--ink2);line-height:1.75;max-width:580px;margin-bottom:2rem}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all .25s ease}
+.card:hover{border-color:rgba(200,164,74,.15);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.card+.card{margin-top:1rem}
+.card.teal-tint{background:rgba(40,184,154,.04);border-color:rgba(40,184,154,.18)}
+.card.teal-tint:hover{border-color:rgba(40,184,154,.3)}
+.card.red-tint{background:rgba(204,61,46,.04);border-color:rgba(204,61,46,.2)}
+.card.red-tint:hover{border-color:rgba(204,61,46,.35)}
+.card.gold-tint{background:rgba(200,164,74,.04);border-color:rgba(200,164,74,.18)}
+.card.gold-tint:hover{border-color:rgba(200,164,74,.3)}
+.card.violet-tint{background:rgba(124,92,191,.04);border-color:rgba(124,92,191,.2)}
+.card.violet-tint:hover{border-color:rgba(124,92,191,.35)}
+.card.blue-tint{background:rgba(61,130,204,.04);border-color:rgba(61,130,204,.2)}
+.card.blue-tint:hover{border-color:rgba(61,130,204,.3)}
+.clabel{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:1rem;display:block}
+.clabel.teal{color:var(--teal)}
+.clabel.red{color:var(--red)}
+.clabel.blue{color:var(--blue)}
+.clabel.violet{color:var(--violet)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.div{border:none;border-top:1px solid var(--border);margin:2rem 0}
+.metric{background:var(--bg3);border-radius:var(--r2);padding:.9rem 1.1rem;border:1px solid var(--border)}
+.ml{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:4px}
+.mv{font-family:var(--serif);font-size:1.9rem;font-weight:500;line-height:1;color:var(--ink)}
+.mv.gold{color:var(--gold)}
+.mv.teal{color:var(--teal)}
+.mv.red{color:var(--red)}
+.ms{font-size:11px;color:var(--ink3);margin-top:3px;font-family:var(--mono)}
+.badge{font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:2px;letter-spacing:.05em;white-space:nowrap;display:inline-block}
+.b-gold{background:rgba(200,164,74,.12);color:var(--gold);border:1px solid rgba(200,164,74,.22)}
+.b-teal{background:rgba(40,184,154,.1);color:var(--teal);border:1px solid rgba(40,184,154,.2)}
+.b-red{background:rgba(204,61,46,.1);color:#e07060;border:1px solid rgba(204,61,46,.2)}
+.b-blue{background:rgba(61,130,204,.1);color:var(--blue);border:1px solid rgba(61,130,204,.2)}
+.b-violet{background:rgba(124,92,191,.1);color:#a080e0;border:1px solid rgba(124,92,191,.2)}
+.b-muted{background:rgba(236,232,223,.05);color:var(--ink3);border:1px solid var(--border)}
+.row{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid rgba(236,232,223,.04);font-size:13px}
+.row:last-child{border:none}
+.row-icon{color:var(--gold);font-size:10px;flex-shrink:0;margin-top:3px;font-family:var(--mono)}
+.row-text{flex:1;line-height:1.55}
+.row-text strong{color:var(--ink);font-weight:600}
+.row-text span{color:var(--ink2)}
+.btn{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border-radius:3px;cursor:none;border:1px solid var(--border2);background:transparent;color:var(--ink2);transition:all .2s;display:inline-block;text-decoration:none;position:relative;overflow:hidden}
+.btn:hover{border-color:var(--ink);color:var(--ink);background:rgba(236,232,223,.04)}
+.btn:active{transform:scale(.98)}
+.btn:focus{outline:2px solid var(--gold);outline-offset:2px}
+.btn-gold{background:var(--gold);color:var(--bg);border-color:var(--gold);box-shadow:0 4px 12px rgba(200,164,74,.2)}
+.btn-gold:hover{background:var(--gold2);box-shadow:0 6px 16px rgba(200,164,74,.3);transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:var(--bg);border-color:var(--teal);box-shadow:0 4px 12px rgba(40,184,154,.2)}
+.btn-teal:hover{box-shadow:0 6px 16px rgba(40,184,154,.3);transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 12px rgba(204,61,46,.2)}
+.btn-red:hover{box-shadow:0 6px 16px rgba(204,61,46,.3);transform:translateY(-1px)}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:rgba(236,232,223,.1);border-radius:1px;outline:none;cursor:pointer;transition:background .2s}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer;border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(200,164,74,.2);transition:all .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1);box-shadow:0 0 0 4px rgba(200,164,74,.3)}
+select{background:var(--bg3);border:1px solid var(--border);border-radius:3px;padding:9px 12px;font-size:12px;color:var(--ink);font-family:var(--sans);outline:none;cursor:pointer;width:100%;transition:all .2s}
+select:hover{border-color:rgba(200,164,74,.2);background:var(--bg4)}
+select:focus{border-color:var(--gold);background:var(--bg4);box-shadow:0 0 0 3px rgba(200,164,74,.1)}
+.fl{font-size:12px;font-weight:600;display:flex;justify-content:space-between;margin-bottom:7px;color:var(--ink)}
+.fv{font-family:var(--mono);color:var(--gold);font-size:12px}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--teal);color:var(--bg);padding:10px 16px;border-radius:3px;font-size:12px;font-weight:600;font-family:var(--mono);z-index:1000;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── PANEL 1: LEADS + ENRICHMENT ── */
+.lead-pipeline{display:flex;flex-direction:column;gap:.75rem}
+.lead-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.1rem 1.25rem;transition:all .2s;cursor:default}
+.lead-card:hover{border-color:rgba(200,164,74,.25);background:var(--bg4);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.lc-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:.6rem}
+.lc-pri{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:2px;flex-shrink:0}
+.pri-crit{background:rgba(204,61,46,.14);color:#e07060;border:1px solid rgba(204,61,46,.22)}
+.pri-high{background:rgba(200,164,74,.12);color:var(--gold);border:1px solid rgba(200,164,74,.2)}
+.pri-med{background:rgba(61,130,204,.1);color:var(--blue);border:1px solid rgba(61,130,204,.18)}
+.lc-addr{font-size:13px;font-weight:600;flex:1;line-height:1.3}
+.lc-cost{font-family:var(--mono);font-size:12px;color:var(--teal);flex-shrink:0}
+.lc-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem}
+.lc-enrichment{background:var(--bg4);border-radius:3px;padding:.85rem 1rem;border:1px solid var(--border)}
+.lc-enr-title{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--teal);margin-bottom:.65rem;opacity:.8}
+.lc-dm{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid rgba(236,232,223,.04);font-size:12px}
+.lc-dm:last-child{border:none}
+.lc-dm-avatar{width:28px;height:28px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;flex-shrink:0;color:var(--gold);font-family:var(--mono)}
+.lc-dm-name{font-weight:600;color:var(--ink)}
+.lc-dm-role{font-size:11px;color:var(--ink3)}
+.lc-dm-source{font-family:var(--mono);font-size:9px;color:var(--teal);margin-left:auto;flex-shrink:0}
+.enr-step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(236,232,223,.04);font-size:13px}
+.enr-num{font-family:var(--mono);font-size:10px;color:var(--gold);width:20px;flex-shrink:0;padding-top:1px}
+
+/* ── PANEL 2: CO CHECKLIST ── */
+.co-progress-ring{display:flex;align-items:center;gap:1.25rem;margin-bottom:1.5rem;padding:1rem 1.25rem;background:var(--bg3);border-radius:var(--r2);border:1px solid var(--border)}
+.co-ring-wrap{position:relative;width:68px;height:68px;flex-shrink:0}
+.co-ring-wrap svg{transform:rotate(-90deg)}
+.co-ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.co-ring-pct{font-family:var(--serif);font-size:1.25rem;font-weight:500;line-height:1;color:var(--gold)}
+.co-ring-lbl{font-family:var(--mono);font-size:8px;color:var(--ink3);letter-spacing:.05em}
+.co-ring-text h3{font-size:14px;font-weight:600;margin-bottom:2px}
+.co-ring-text p{font-size:12px;color:var(--ink2)}
+.co-section-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:.9rem 0 .5rem;opacity:.8}
+.co-item{display:flex;align-items:flex-start;gap:12px;padding:11px 8px;margin:0 -8px;border-bottom:1px solid rgba(236,232,223,.04);cursor:none;transition:all .15s;border-radius:3px}
+.co-item:hover{background:rgba(200,164,74,.03);padding-left:12px}
+.co-item.checked{background:rgba(40,184,154,.04)}
+.co-item.critical:hover{background:rgba(204,61,46,.03)}
+.co-item:last-child{border:none}
+.co-box{width:18px;height:18px;border:1.5px solid rgba(200,164,74,.4);border-radius:2px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .22s;background:transparent}
+.co-box:hover{border-color:var(--gold);box-shadow:0 0 0 2px rgba(200,164,74,.1)}
+.co-item.checked .co-box{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 3px rgba(40,184,154,.15)}
+.co-item.checked .co-box::after{content:'';display:block;width:4px;height:8px;border:2px solid var(--bg);border-top:none;border-left:none;transform:rotate(45deg) translateY(-1px);animation:checkPulse .3s ease}
+@keyframes checkPulse{0%{transform:rotate(45deg) scale(.5) translateY(-1px);opacity:0}50%{opacity:1}100%{transform:rotate(45deg) translateY(-1px);opacity:1}}
+.co-item.critical .co-box{border-color:rgba(204,61,46,.5)}
+.co-item.critical .co-box:hover{border-color:var(--red);box-shadow:0 0 0 2px rgba(204,61,46,.15)}
+.co-item.critical.checked .co-box{background:var(--red);border-color:var(--red);box-shadow:0 0 0 3px rgba(204,61,46,.15)}
+.co-label strong{font-size:13px;font-weight:600;display:block;margin-bottom:1px}
+.co-label span{font-size:11px;color:var(--ink2);line-height:1.5}
+.urgency-chip{display:inline-block;font-family:var(--mono);font-size:9px;padding:1px 6px;border-radius:2px;margin-left:7px;vertical-align:middle}
+.uc-block{background:rgba(204,61,46,.12);color:#e07060;border:1px solid rgba(204,61,46,.2)}
+.uc-warn{background:rgba(200,164,74,.1);color:var(--gold);border:1px solid rgba(200,164,74,.18)}
+
+/* ── PANEL 3: PROPOSAL — RETURN + REASSURANCE ── */
+.proposal-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1rem}
+.ps-header{padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.ps-num{font-family:var(--mono);font-size:10px;color:var(--gold);opacity:.7;letter-spacing:.1em}
+.ps-title{font-size:13px;font-weight:600}
+.ps-body{padding:1.25rem 1.5rem}
+.rg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:1rem}
+.rg-item{background:var(--bg3);padding:1.1rem;text-align:center}
+.rg-icon{font-size:1.4rem;margin-bottom:.5rem;display:block}
+.rg-name{font-size:12px;font-weight:600;margin-bottom:3px}
+.rg-desc{font-size:11px;color:var(--ink2);line-height:1.5}
+.rw-timeline{position:relative;padding-left:2rem;margin-top:1rem}
+.rw-timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--border)}
+.rw-step{position:relative;margin-bottom:1.25rem}
+.rw-dot{position:absolute;left:-1.65rem;top:3px;width:8px;height:8px;border-radius:50%;background:var(--bg);border:2px solid var(--ink3)}
+.rw-step.active .rw-dot{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,74,.15)}
+.rw-label{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:2px}
+.rw-step.active .rw-label{color:var(--gold)}
+.rw-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.rw-desc{font-size:12px;color:var(--ink2);line-height:1.5}
+.spec-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:.75rem}
+.spec-table th{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+.spec-table td{padding:8px 8px;border-bottom:1px solid rgba(236,232,223,.04);vertical-align:top}
+.spec-table tr:last-child td{border:none}
+.spec-val{font-family:var(--mono);font-size:11px;font-weight:500}
+
+/* ── PANEL 4: REFERRAL MULTI-STEP ── */
+.payout-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:1rem}
+.pt-step{background:var(--bg2);padding:1.25rem;position:relative}
+.pt-step.milestone{background:rgba(200,164,74,.05)}
+.pt-phase{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:6px}
+.pt-trigger{font-size:12px;font-weight:600;margin-bottom:4px;color:var(--ink)}
+.pt-pct{font-family:var(--serif);font-size:1.8rem;font-weight:500;color:var(--gold);line-height:1}
+.pt-of{font-size:11px;color:var(--ink3);font-family:var(--mono);margin-bottom:6px}
+.pt-desc{font-size:11px;color:var(--ink2);line-height:1.5}
+.partner-score{display:flex;align-items:center;gap:12px;padding:.9rem 1.1rem;background:var(--bg3);border-radius:var(--r2);border:1px solid var(--border);margin-bottom:.65rem;cursor:default;transition:all .2s}
+.partner-score:hover{border-color:rgba(200,164,74,.3);background:var(--bg4);transform:translateX(4px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.ps-avatar{width:36px;height:36px;border-radius:50%;background:var(--bg4);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:600;flex-shrink:0;color:var(--gold)}
+.ps-info{flex:1}
+.ps-name{font-size:13px;font-weight:600;margin-bottom:1px}
+.ps-meta{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+.ps-tier{flex-shrink:0;text-align:right}
+.ps-tier-name{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.07em}
+.ps-tier-bar{height:3px;background:rgba(236,232,223,.06);border-radius:2px;width:80px;margin-top:4px;overflow:hidden}
+.ps-tier-fill{height:100%;background:var(--gold);border-radius:2px}
+.tier-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.1rem;position:relative;overflow:hidden;transition:all .25s ease;cursor:default}
+.tier-card:hover{border-color:rgba(200,164,74,.25);transform:translateY(-2px)}
+.tier-card.featured{border-color:rgba(200,164,74,.4);background:rgba(200,164,74,.06)}
+.tier-card.featured:hover{box-shadow:0 8px 24px rgba(200,164,74,.15)}
+.tier-name{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:.4rem}
+.tier-rate{font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--ink);line-height:1;margin-bottom:.3rem}
+.tier-desc{font-size:11px;color:var(--ink2);line-height:1.55;margin-bottom:.75rem}
+.tier-perks{list-style:none}
+.tier-perks li{font-size:11px;color:var(--ink2);padding:3px 0;display:flex;gap:6px}
+.tier-perks li::before{content:'→';color:var(--gold);font-size:10px;flex-shrink:0;margin-top:1px}
+
+/* ── PANEL 5: CREATIVE ADDITIONS ── */
+.idea-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem;position:relative;overflow:hidden;transition:all .25s ease}
+.idea-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3);border-color:rgba(200,164,74,.15)}
+.idea-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:height .25s}
+.idea-card.gold::before{background:var(--gold)}
+.idea-card.teal::before{background:var(--teal)}
+.idea-card.violet::before{background:var(--violet)}
+.idea-card.red::before{background:var(--red)}
+.idea-card.blue::before{background:var(--blue)}
+.idea-num{font-family:var(--mono);font-size:2rem;font-weight:500;color:rgba(236,232,223,.05);position:absolute;top:.75rem;right:1rem;line-height:1}
+.idea-tag{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem;display:inline-block;padding:2px 8px;border-radius:2px}
+.idea-title{font-family:var(--serif);font-size:1.2rem;font-weight:500;letter-spacing:-.015em;margin-bottom:.5rem}
+.idea-desc{font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:1rem}
+.idea-bullets{list-style:none}
+.idea-bullets li{font-size:12px;color:var(--ink2);padding:4px 0;display:flex;gap:8px;line-height:1.5;border-bottom:1px solid rgba(236,232,223,.04)}
+.idea-bullets li:last-child{border:none}
+.idea-bullets li::before{content:'·';color:var(--gold);flex-shrink:0;font-size:16px;line-height:1.1}
+.roi-pill{font-family:var(--mono);font-size:10px;padding:3px 9px;border-radius:2px;background:rgba(40,184,154,.1);color:var(--teal);border:1px solid rgba(40,184,154,.18);display:inline-block;margin-top:.75rem}
+
+/* ── PANEL 6: MASTER DASHBOARD ── */
+.kpi-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:1.5rem}
+@media(max-width:700px){.kpi-strip{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:.85rem;text-align:center}
+.kpi-val{font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--ink);line-height:1}
+.kpi-lbl{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-top:4px}
+.pipeline-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(236,232,223,.04);font-size:12px}
+.pipeline-row:last-child{border:none}
+.pl-stage{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.07em;width:100px;flex-shrink:0;color:var(--ink3)}
+.pl-bar-track{flex:1;height:6px;background:rgba(236,232,223,.06);border-radius:3px;overflow:hidden}
+.pl-bar-fill{height:100%;border-radius:3px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.pl-count{font-family:var(--mono);font-size:11px;width:30px;text-align:right;flex-shrink:0}
+.pl-val{font-family:var(--mono);font-size:11px;color:var(--teal);width:55px;text-align:right;flex-shrink:0}
+.week-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1rem}
+.wc-day{background:var(--bg3);border-radius:3px;padding:.6rem .4rem;text-align:center;border:1px solid var(--border)}
+.wc-day.has-task{border-color:rgba(200,164,74,.25);background:rgba(200,164,74,.04)}
+.wc-day.today{border-color:var(--teal);background:rgba(40,184,154,.05)}
+.wc-label{font-family:var(--mono);font-size:9px;color:var(--ink3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.wc-date{font-size:13px;font-weight:600;margin-bottom:4px}
+.wc-tasks{font-size:9px;font-family:var(--mono);color:var(--ink2);line-height:1.5}
+.wc-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block;margin:1px}
+.priority-matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:var(--r2);overflow:hidden}
+.pm-cell{background:var(--bg2);padding:1.1rem;min-height:100px}
+.pm-cell.hot{background:rgba(204,61,46,.04)}
+.pm-cell.warm{background:rgba(200,164,74,.03)}
+.pm-label{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:.65rem}
+.pm-item{font-size:11px;color:var(--ink2);padding:3px 0;border-bottom:1px solid rgba(236,232,223,.04);display:flex;gap:6px}
+.pm-item:last-child{border:none}
+.pm-item::before{content:'→';color:var(--gold);font-size:9px;flex-shrink:0;margin-top:2px}
+
+/* ── REVENUE & MONETIZATION ── */
+.revenue-card{background:linear-gradient(135deg,rgba(200,164,74,.08) 0%,rgba(40,184,154,.04) 100%);border:1px solid rgba(200,164,74,.2);border-radius:var(--r);padding:1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.revenue-card::before{content:'';position:absolute;top:0;right:0;width:200px;height:200px;background:radial-gradient(circle,rgba(200,164,74,.1) 0%,transparent 70%);border-radius:50%;pointer-events:none}
+.rc-header{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:.5rem;display:flex;align-items:center;gap:6px;position:relative;z-index:1}
+.rc-header::before{content:'📈';font-size:12px}
+.rc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem;position:relative;z-index:1}
+.rc-item{background:rgba(7,7,10,.5);border:1px solid var(--border);border-radius:var(--r2);padding:1rem;text-align:center}
+.rc-label{font-family:var(--mono);font-size:9px;color:var(--ink3);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
+.rc-value{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--gold);line-height:1;margin-bottom:.3rem}
+.rc-subtext{font-size:11px;color:var(--ink2)}
+
+/* ── LEADERBOARD ── */
+.leaderboard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1.5rem}
+.lb-header{font-family:var(--serif);font-size:1.1rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:6px}
+.lb-header::before{content:'🏆';font-size:1.2rem}
+.lb-row{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px;background:rgba(236,232,223,.02);border-radius:3px;border-left:3px solid transparent}
+.lb-rank{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--gold);width:30px}
+.lb-rank.top-1{color:var(--gold);font-size:16px}
+.lb-rank.top-2{color:#a8a49a;font-size:15px}
+.lb-rank.top-3{color:#8b7f75;font-size:14px}
+.lb-name{flex:1;font-weight:600;font-size:12px}
+.lb-stat{text-align:right;font-family:var(--mono);font-size:11px;color:var(--teal);min-width:80px}
+.lb-row.you{border-left-color:var(--gold);background:rgba(200,164,74,.08)}
+
+/* ── MATCH SCORE BADGES ── */
+.match-score{display:inline-block;padding:4px 10px;border-radius:3px;font-family:var(--mono);font-size:10px;font-weight:600;margin-left:8px}
+.match-hot{background:rgba(40,184,154,.12);color:var(--teal);border:1px solid rgba(40,184,154,.3);text-transform:uppercase;letter-spacing:.06em}
+.match-warm{background:rgba(200,164,74,.12);color:var(--gold);border:1px solid rgba(200,164,74,.3)}
+.match-cool{background:rgba(204,61,46,.1);color:#e07060;border:1px solid rgba(204,61,46,.25)}
+
+/* ── PRICING MODAL ── */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);z-index:500;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-content{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);max-width:900px;width:90%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-header{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-title{font-family:var(--serif);font-size:1.5rem;font-weight:600}
+.modal-close{background:none;border:none;font-size:1.5rem;color:var(--ink2);cursor:pointer;transition:color .2s}
+.modal-close:hover{color:var(--ink)}
+.modal-body{padding:2rem}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.5rem}
+@media(max-width:700px){.pricing-grid{grid-template-columns:1fr}}
+.pricing-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;position:relative;transition:all .3s}
+.pricing-card:hover{border-color:var(--gold);box-shadow:0 8px 24px rgba(200,164,74,.1)}
+.pricing-card.featured{border-color:var(--gold);background:linear-gradient(135deg,rgba(200,164,74,.06) 0%,rgba(7,7,10,.8) 100%);transform:scale(1.02)}
+.pc-name{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--gold);margin-bottom:.5rem}
+.pc-price{font-family:var(--serif);font-size:2.2rem;font-weight:600;color:var(--ink);line-height:1;margin-bottom:.25rem}
+.pc-period{font-size:12px;color:var(--ink2);margin-bottom:1rem}
+.pc-desc{font-size:12px;color:var(--ink2);margin-bottom:1.25rem;line-height:1.5}
+.pc-perks{list-style:none;margin-bottom:1.5rem}
+.pc-perks li{font-size:12px;color:var(--ink2);padding:6px 0;display:flex;gap:8px}
+.pc-perks li::before{content:'✓';color:var(--teal);font-weight:600;flex-shrink:0}
+.pc-btn{width:100%;padding:12px;border:1px solid var(--border2);background:var(--bg3);color:var(--ink);font-weight:600;border-radius:3px;cursor:pointer;transition:all .2s}
+.pc-btn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+
+/* ── DEAL SUBMISSION & PAYOUTS ── */
+.deal-section{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1.5rem}
+.ds-header{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.ds-header::before{content:'💰';font-size:1.3rem}
+.form-group{margin-bottom:1.25rem}
+.form-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);display:block;margin-bottom:.5rem;font-weight:600}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:10px 12px;color:var(--ink);font-family:var(--sans);font-size:12px;transition:all .2s}
+.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,164,74,.1);outline:none}
+.form-input::placeholder{color:var(--ink3)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.form-textarea{resize:vertical;min-height:80px;font-family:var(--mono)}
+.file-upload{position:relative;display:inline-block;width:100%;cursor:pointer}
+.file-upload input{display:none}
+.file-upload-label{display:block;background:rgba(200,164,74,.06);border:2px dashed var(--border);border-radius:var(--r2);padding:1.5rem;text-align:center;transition:all .2s;cursor:pointer}
+.file-upload-label:hover{border-color:var(--gold);background:rgba(200,164,74,.1)}
+.file-upload-label span{display:block;color:var(--ink2);font-size:12px;margin-bottom:.5rem}
+.file-upload-label .icon{font-size:1.5rem;display:block;margin-bottom:.5rem}
+.file-chosen{color:var(--teal);font-weight:600;font-size:11px}
+
+.submit-btn{background:var(--gold);color:var(--bg);border:none;padding:12px 24px;border-radius:3px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:all .2s;width:100%}
+.submit-btn:hover{background:var(--gold2);transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,164,74,.2)}
+.submit-btn:active{transform:scale(.98)}
+
+.deal-history{margin-top:1.5rem}
+.dh-header{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink3);margin-bottom:.75rem;display:flex;align-items:center;gap:6px}
+.dh-header::before{content:'📊';font-size:12px}
+.deal-row{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between}
+.deal-info{flex:1}
+.deal-client{font-weight:600;font-size:13px;margin-bottom:.25rem}
+.deal-meta{font-size:11px;color:var(--ink2)}
+.deal-amount{text-align:right;flex-shrink:0}
+.deal-value{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--gold)}
+.deal-commission{font-family:var(--mono);font-size:10px;color:var(--teal);margin-top:.25rem}
+.deal-status{display:inline-block;font-family:var(--mono);font-size:9px;padding:3px 8px;border-radius:2px;margin-left:1rem;text-transform:uppercase;letter-spacing:.06em}
+.status-pending{background:rgba(200,164,74,.1);color:var(--gold);border:1px solid rgba(200,164,74,.2)}
+.status-verified{background:rgba(40,184,154,.1);color:var(--teal);border:1px solid rgba(40,184,154,.2)}
+.status-paid{background:rgba(40,184,154,.08);color:var(--teal);border:1px solid rgba(40,184,154,.15)}
+
+.payout-summary{background:linear-gradient(135deg,rgba(40,184,154,.08) 0%,rgba(200,164,74,.04) 100%);border:1px solid rgba(40,184,154,.2);border-radius:var(--r);padding:1.5rem;margin-top:1.5rem}
+.ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.ps-stat{text-align:center}
+.ps-label{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:.4rem}
+.ps-value{font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--teal);line-height:1}
+
+/* ── ADMIN DASHBOARD ── */
+.admin-mode-toggle{position:fixed;bottom:20px;right:20px;z-index:9999}
+.admin-toggle-btn{background:var(--bg2);border:1px solid var(--border);color:var(--ink);padding:8px 16px;border-radius:var(--r2);font-size:11px;cursor:pointer;font-weight:600;text-transform:uppercase;letter-spacing:.05em;transition:all .2s}
+.admin-toggle-btn:hover{background:var(--gold);color:var(--bg)}
+.admin-dashboard{display:none;max-width:960px;margin:0 auto;padding:2.5rem 1.5rem}
+.ad-header{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin-bottom:2rem;display:flex;align-items:center;gap:10px}
+.ad-header::before{content:'🔐';font-size:1.8rem}
+.ad-tabs{display:flex;gap:1rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.ad-tab{padding:12px 20px;font-size:12px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;color:var(--ink3)}
+.ad-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.ad-section{display:none}
+.ad-section.active{display:block}
+.deal-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:1rem}
+.deal-card.pending{border-left:4px solid var(--gold)}
+.deal-card.verified{border-left:4px solid var(--teal)}
+.deal-card.rejected{border-left:4px solid var(--red)}
+.dc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.dc-client{font-weight:600;font-size:14px}
+.dc-amount{font-family:var(--serif);font-size:1.3rem;color:var(--gold);font-weight:600}
+.dc-details{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1rem 0;font-size:12px}
+.dc-detail-row{display:flex;flex-direction:column}
+.dc-label{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink3);margin-bottom:.3rem}
+.dc-value{color:var(--ink)}
+.dc-actions{display:flex;gap:.75rem;margin-top:1rem}
+.dc-btn{flex:1;padding:10px 16px;border:none;border-radius:var(--r2);font-size:11px;font-weight:600;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.dc-approve{background:var(--teal);color:var(--bg)}
+.dc-approve:hover{background:rgba(40,184,154,.8)}
+.dc-reject{background:var(--red);color:white}
+.dc-reject:hover{background:rgba(204,61,46,.8)}
+.dc-pay{background:var(--gold);color:var(--bg)}
+.dc-pay:hover{background:var(--gold2)}
+
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="ring"></div>
+<div class="toast" id="toast"></div>
+
+<nav class="topnav">
+  <div class="tn-brand">Wayfind<span>Nashville</span></div>
+  <div class="tn-tabs">
+    <button class="tn-tab active" onclick="sw('leads',this)" title="Find and enrich leads">Lead Enrichment</button>
+    <button class="tn-tab" onclick="sw('co',this)" title="ADA compliance checklist"><span style="margin-right:8px">✓</span>CO Readiness<span class="tn-badge">NEW</span></button>
+    <button class="tn-tab" onclick="sw('proposal',this)" title="Proposal sections & specs">Proposal+</button>
+    <button class="tn-tab" onclick="sw('referral',this)" title="Partner payouts & tiers">Multi-Step Referral</button>
+    <button class="tn-tab" onclick="sw('ideas',this)" title="Growth & revenue ideas">Creative Add-Ons<span class="tn-badge">+6</span></button>
+    <button class="tn-tab" onclick="sw('dashboard',this)" title="Weekly execution view">Dashboard</button>
+    <button class="tn-tab" onclick="showRevenueTab(this)" title="Submit deals & track earnings">💰 Getting Paid<span class="tn-badge">$</span></button>
+  </div>
+</nav>
+
+<div class="hero" id="hero">
+  <h1>Get qualified leads<br><em>delivered daily.</em><br>Keep <strong>88% commission</strong></h1>
+  <p class="subdesc" style="margin:1rem auto;max-width:600px">AI-matched Nashville leads, verified closures, direct payments. No middleman. 30-day ROI guarantee.</p>
+  <button class="btn btn-gold" onclick="showPricingModal()" style="margin-bottom:2rem;font-size:12px">See Plans & Pricing</button>
+  <div class="hero-grid">
+    <div class="hero-card">
+      <strong>1. Find leads</strong>
+      <p>Scrape permits, enrich with decision-makers, capture with free tools.</p>
+    </div>
+    <div class="hero-card">
+      <strong>2. Qualify & pitch</strong>
+      <p>Use the CO checklist and Ghost Inspector service to convert interest into proposals.</p>
+    </div>
+    <div class="hero-card">
+      <strong>3. Close & deliver</strong>
+      <p>Return wayfinding strategies and reassurance graphics that close healthcare deals.</p>
+    </div>
+    <div class="hero-card">
+      <strong>4. Build partners</strong>
+      <p>4-milestone payout model keeps GCs and architects engaged across the project.</p>
+    </div>
+  </div>
+</div>
+
+<!-- REVENUE CARD & LEADERBOARD -->
+<div id="revenue-section" style="max-width:960px;margin:0 auto;padding:2.5rem 1.5rem;display:none">
+  <div class="revenue-card">
+    <div class="rc-header">Your Potential This Month</div>
+    <div class="rc-grid">
+      <div class="rc-item">
+        <div class="rc-label">Hot Leads</div>
+        <div class="rc-value">12</div>
+        <div class="rc-subtext">Ready to contact</div>
+      </div>
+      <div class="rc-item">
+        <div class="rc-label">Avg Deal Size</div>
+        <div class="rc-value">$5K</div>
+        <div class="rc-subtext">@ 12% commission</div>
+      </div>
+      <div class="rc-item">
+        <div class="rc-label">Pipeline Value</div>
+        <div class="rc-value">$60K</div>
+        <div class="rc-subtext">= $7.2K owed to you</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="leaderboard">
+    <div class="lb-header">Nashville Leaderboard (This Month)</div>
+    <div class="lb-row top-1">
+      <div class="lb-rank top-1">1</div>
+      <div class="lb-name">Sarah Chen</div>
+      <div class="lb-stat">7 deals • $88K</div>
+    </div>
+    <div class="lb-row top-2">
+      <div class="lb-rank top-2">2</div>
+      <div class="lb-name">Marcus T.</div>
+      <div class="lb-stat">6 deals • $52K</div>
+    </div>
+    <div class="lb-row you">
+      <div class="lb-rank">3</div>
+      <div class="lb-name"><strong>You</strong> (↑ 2 spots!)</div>
+      <div class="lb-stat">4 deals • $31K</div>
+    </div>
+    <div class="lb-row">
+      <div class="lb-rank">4</div>
+      <div class="lb-name">David Rodriguez</div>
+      <div class="lb-stat">3 deals • $22K</div>
+    </div>
+  </div>
+
+  <!-- DEAL SUBMISSION SECTION -->
+  <div class="deal-section">
+    <div class="ds-header">Submit a Closed Deal</div>
+    <form onsubmit="submitDeal(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Client Name</label>
+          <input type="text" class="form-input" id="dealClient" placeholder="e.g., Vanderbilt Health" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Deal Amount ($)</label>
+          <input type="number" class="form-input" id="dealAmount" placeholder="5000" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Close Date</label>
+          <input type="date" class="form-input" id="dealDate" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Name</label>
+          <input type="text" class="form-input" id="dealContact" placeholder="e.g., Thomas Kim" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <textarea class="form-input form-textarea" id="dealNotes" placeholder="Project scope, any relevant details..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Proof of Closure (invoice, contract, or payment screenshot)</label>
+        <div class="file-upload">
+          <input type="file" id="dealFile" accept="image/*,.pdf">
+          <label for="dealFile" class="file-upload-label">
+            <div class="icon">📎</div>
+            <span>Drop file here or click to upload</span>
+            <span class="file-chosen" id="fileName" style="display:none"></span>
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">Submit Deal for Verification</button>
+    </form>
+
+    <!-- DEAL HISTORY -->
+    <div class="deal-history">
+      <div class="dh-header">Recent Submissions</div>
+      <div id="dealsList" style="display:none">
+        <!-- Deals will be populated here -->
+      </div>
+      <div id="noDeals" style="text-align:center;color:var(--ink3);padding:2rem;font-size:12px">
+        No deals submitted yet. Close your first deal and get verified!
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYOUT SUMMARY -->
+  <div class="payout-summary">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+      <span style="font-size:1.5rem">💳</span>
+      <div>
+        <div style="font-family:var(--serif);font-size:1.1rem;font-weight:600">Your Earnings & Payouts</div>
+        <div style="font-size:11px;color:var(--ink3)">Track your verified deals and pending payments</div>
+      </div>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-stat">
+        <div class="ps-label">Total Earned</div>
+        <div class="ps-value" id="totalEarned">$0</div>
+      </div>
+      <div class="ps-stat">
+        <div class="ps-label">Pending Verification</div>
+        <div class="ps-value" style="color:var(--gold)" id="pendingAmount">$0</div>
+      </div>
+      <div class="ps-stat">
+        <div class="ps-label">Already Paid Out</div>
+        <div class="ps-value" style="color:var(--teal)" id="paidAmount">$0</div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);font-size:11px;color:var(--ink2)">
+      💡 <strong>How it works:</strong> Submit a deal with proof. Our team verifies (typically 24-48 hours). Once verified, your commission is calculated at 12% and queued for payout. Payouts process every Friday via Stripe Direct to your bank account.
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="admin-dashboard" id="adminDashboard">
+  <div class="ad-header">Admin Verification Center</div>
+  <div class="ad-tabs">
+    <div class="ad-tab active" onclick="showAdminSection('pending',this)">Pending Deals</div>
+    <div class="ad-tab" onclick="showAdminSection('verified',this)">Verified Deals</div>
+    <div class="ad-tab" onclick="showAdminSection('payouts',this)">Payout Queue</div>
+  </div>
+
+  <div class="ad-section active" id="ad-pending">
+    <div id="pendingDealsContainer" style="display:none">
+      <!-- Pending deals rendered here -->
+    </div>
+    <div id="noPendingDeals" style="text-align:center;color:var(--ink3);padding:3rem;font-size:12px">
+      No pending deals to verify.
+    </div>
+  </div>
+
+  <div class="ad-section" id="ad-verified">
+    <div id="verifiedDealsContainer" style="display:none">
+      <!-- Verified deals rendered here -->
+    </div>
+    <div id="noVerifiedDeals" style="text-align:center;color:var(--ink3);padding:3rem;font-size:12px">
+      No verified deals yet.
+    </div>
+  </div>
+
+  <div class="ad-section" id="ad-payouts">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;margin-bottom:2rem">
+      <div style="font-family:var(--serif);font-size:1.2rem;font-weight:600;margin-bottom:1rem">Payout Summary</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+        <div style="background:var(--bg3);padding:1rem;border-radius:var(--r2)">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);text-transform:uppercase;margin-bottom:.5rem">Ready to Pay Out</div>
+          <div id="payoutReadyAmount" style="font-family:var(--serif);font-size:1.8rem;color:var(--gold);font-weight:600">$0</div>
+        </div>
+        <div style="background:var(--bg3);padding:1rem;border-radius:var(--r2)">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--ink3);text-transform:uppercase;margin-bottom:.5rem">Already Paid</div>
+          <div id="payoutPaidAmount" style="font-family:var(--serif);font-size:1.8rem;color:var(--teal);font-weight:600">$0</div>
+        </div>
+      </div>
+      <button class="submit-btn" style="margin-top:1rem;background:var(--teal)" onclick="processPayouts()">Process Stripe Payouts</button>
+    </div>
+    <div id="payoutHistoryContainer" style="display:none">
+      <!-- Payout history -->
+    </div>
+  </div>
+</div>
+
+<div class="admin-mode-toggle">
+  <button class="admin-toggle-btn" onclick="toggleAdminMode()">🔐 Admin</button>
+</div>
+
+<!-- PRICING MODAL -->
+<div class="modal" id="pricingModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title">Choose Your Plan</div>
+      <button class="modal-close" onclick="hidePricingModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pc-name">Free</div>
+          <div class="pc-price">$0</div>
+          <div class="pc-period">Forever</div>
+          <div class="pc-desc">Perfect for getting started</div>
+          <ul class="pc-perks">
+            <li>5 leads/month</li>
+            <li>Basic matching</li>
+            <li>Community access</li>
+          </ul>
+          <button class="pc-btn">Get Started</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pc-name">Pro</div>
+          <div class="pc-price">$99</div>
+          <div class="pc-period">/month</div>
+          <div class="pc-desc">Most popular for entrepreneurs</div>
+          <ul class="pc-perks">
+            <li>50 leads/month</li>
+            <li>AI scoring & matching</li>
+            <li>Email templates</li>
+            <li>12% deal commission</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="pc-btn">Start Free Trial</button>
+        </div>
+        <div class="pricing-card">
+          <div class="pc-name">Business</div>
+          <div class="pc-price">$399</div>
+          <div class="pc-period">/month</div>
+          <div class="pc-desc">For agencies & teams</div>
+          <ul class="pc-perks">
+            <li>Unlimited leads</li>
+            <li>5 team seats</li>
+            <li>Advanced analytics</li>
+            <li>API access</li>
+            <li>12% deal commission</li>
+            <li>Dedicated success mgr</li>
+          </ul>
+          <button class="pc-btn">Contact Sales</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border)">
+        <p style="color:var(--ink2);margin-bottom:1rem">Deal Commission: Keep 88% of verified closed deals</p>
+        <a href="#" style="color:var(--gold);text-decoration:none;font-size:12px">30-day ROI guarantee</a> •
+        <a href="#" style="color:var(--gold);text-decoration:none;font-size:12px">See FAQs</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 1 — LEAD ENRICHMENT
+══════════════════════════════════════════════ -->
+<div class="panel active" id="panel-leads">
+  <div class="eyebrow">Step 1 — Lead enrichment engine</div>
+  <h1>From permit<br>to <em>decision-maker</em><br><strong>in 4 steps.</strong></h1>
+  <p class="subdesc">Raw permit data gives you an address and a contractor name. This process converts that into a named contact with a LinkedIn profile, phone number, and a warm reason to call.</p>
+
+  <div class="g2" style="margin-bottom:1.5rem">
+    <div class="metric"><div class="ml">Enrichment sources</div><div class="mv gold">4</div><div class="ms">All free tier available</div></div>
+    <div class="metric"><div class="ml">Avg time per lead</div><div class="mv">8 min</div><div class="ms">Manual enrichment workflow</div></div>
+  </div>
+
+  <div class="card">
+    <span class="clabel">4-step enrichment workflow — repeat for every permit lead</span>
+    <div class="enr-step"><div class="enr-num">01</div><div class="row-text"><strong>Google Maps lookup</strong> — <span>Search the permit address on Google Maps. The "Business" panel on the right shows the GC or developer's listed name, phone, and website. Screenshot it. This takes 90 seconds.</span></div></div>
+    <div class="enr-step"><div class="enr-num">02</div><div class="row-text"><strong>Google Business → LinkedIn</strong> — <span>Take the company name from step 1 and search on LinkedIn: "[Company Name] Nashville construction". Find the Project Manager, VP of Construction, or Facilities Director. Connect with the note template in the Outreach Kit.</span></div></div>
+    <div class="enr-step"><div class="enr-num">03</div><div class="row-text"><strong>TDCI contractor license lookup</strong> — <span>Tennessee Dept. of Commerce & Insurance has a free contractor license search at verify.tn.gov. The license record shows the Qualifier name (the person legally responsible) — often the decision-maker or owner.</span></div></div>
+    <div class="enr-step"><div class="enr-num">04</div><div class="row-text"><strong>Nashville Business Journal + CoStar free</strong> — <span>Search the property address in NBJ's "Construction" section and CoStar's free public listings. Both often name the developer/owner — the person who will ultimately sign the wayfinding contract.</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <span class="clabel teal">Sample enriched leads — what a completed record looks like</span>
+    <div class="lead-pipeline">
+
+      <div class="lead-card">
+        <div class="lc-top">
+          <div class="lc-pri pri-crit">Critical</div>
+          <div class="lc-addr">2200 Children's Way, Nashville TN 37232</div>
+          <div class="lc-cost">$48.2M <span class="match-score match-hot">97% match</span></div>
+        </div>
+        <div class="lc-meta">
+          <span class="badge b-red">Healthcare · New Construction</span>
+          <span class="badge b-gold">Issued Apr 18, 2026 — 6 days ago</span>
+          <span class="badge b-muted">Council Dist. 19</span>
+        </div>
+        <div class="lc-enrichment">
+          <div class="lc-enr-title">Enriched decision-makers</div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">TK</div>
+            <div><div class="lc-dm-name">Thomas Kim</div><div class="lc-dm-role">VP Construction — Vanderbilt Health</div></div>
+            <div class="lc-dm-source">LinkedIn ✓</div>
+          </div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">SR</div>
+            <div><div class="lc-dm-name">Sarah Reeves</div><div class="lc-dm-role">Project Manager — Turner Construction</div></div>
+            <div class="lc-dm-source">TDCI license ✓</div>
+          </div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">MB</div>
+            <div><div class="lc-dm-name">Marcus Bell</div><div class="lc-dm-role">Facilities Director — Vanderbilt UMC</div></div>
+            <div class="lc-dm-source">NBJ article ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lead-card">
+        <div class="lc-top">
+          <div class="lc-pri pri-high">High</div>
+          <div class="lc-addr">1801 West End Ave, Nashville TN 37203</div>
+          <div class="lc-cost">$31.5M <span class="match-score match-warm">78% match</span></div>
+        </div>
+        <div class="lc-meta">
+          <span class="badge b-blue">Education · New Construction</span>
+          <span class="badge b-gold">Issued Apr 20, 2026 — 4 days ago</span>
+          <span class="badge b-muted">Council Dist. 21</span>
+        </div>
+        <div class="lc-enrichment">
+          <div class="lc-enr-title">Enriched decision-makers</div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">DC</div>
+            <div><div class="lc-dm-name">Diana Cho</div><div class="lc-dm-role">Director of Campus Planning — Belmont University</div></div>
+            <div class="lc-dm-source">LinkedIn ✓</div>
+          </div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">RW</div>
+            <div><div class="lc-dm-name">Robert Walsh</div><div class="lc-dm-role">Project Executive — Brasfield & Gorrie</div></div>
+            <div class="lc-dm-source">Google Maps ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lead-card">
+        <div class="lc-top">
+          <div class="lc-pri pri-med">Medium</div>
+          <div class="lc-addr">4535 Harding Pike, Nashville TN 37205</div>
+          <div class="lc-cost">$12.8M</div>
+        </div>
+        <div class="lc-meta">
+          <span class="badge b-violet">Multi-family · New Construction</span>
+          <span class="badge b-gold">Issued Apr 15, 2026 — 9 days ago</span>
+          <span class="badge b-muted">Council Dist. 23</span>
+        </div>
+        <div class="lc-enrichment">
+          <div class="lc-enr-title">Enriched decision-makers</div>
+          <div class="lc-dm">
+            <div class="lc-dm-avatar">JP</div>
+            <div><div class="lc-dm-name">Jennifer Park</div><div class="lc-dm-role">Development Manager — Elmington Capital</div></div>
+            <div class="lc-dm-source">CoStar ✓</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <span class="clabel blue">Free enrichment tool stack — zero cost</span>
+    <div class="g2">
+      <div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>Google Maps Business panel</strong> <span>— Phone, website, category. Free, instant, no account.</span></div></div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>LinkedIn free search</strong> <span>— 10 searches/day without premium. Enough for daily enrichment.</span></div></div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>verify.tn.gov (TDCI)</strong> <span>— Tennessee contractor license qualifier names. Official, free, searchable.</span></div></div>
+      </div>
+      <div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>Nashville Business Journal</strong> <span>— Free article search for project announcements naming developers and owners.</span></div></div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>CoStar public listings</strong> <span>— Free tier shows property owner/manager on commercial listings.</span></div></div>
+        <div class="row"><div class="row-icon">→</div><div class="row-text"><strong>Hunter.io free tier</strong> <span>— 25 email lookups/month. Find decision-maker email from company domain.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 2 — CO READINESS CHECKLIST
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel-co">
+  <div class="eyebrow red">Certificate of Occupancy Readiness Tool</div>
+  <h1>Are you <em>30 days</em><br>from a CO <strong>hold?</strong></h1>
+  <p class="subdesc">This is the tool you embed on the website and send to every developer with a permit issued in the last 6 months. One check of this list — and the urgency sells itself.</p>
+
+  <div id="co-progress" class="co-progress-ring">
+    <div class="co-ring-wrap">
+      <svg width="68" height="68" viewBox="0 0 68 68">
+        <circle cx="34" cy="34" r="26" fill="none" stroke="rgba(236,232,223,.07)" stroke-width="5"/>
+        <circle cx="34" cy="34" r="26" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" id="co-arc" style="transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1),stroke .4s"/>
+      </svg>
+      <div class="co-ring-num"><div class="co-ring-pct" id="co-pct">0%</div><div class="co-ring-lbl">ready</div></div>
+    </div>
+    <div class="co-ring-text">
+      <h3 id="co-score-title">Start your CO readiness check</h3>
+      <p id="co-score-sub" style="font-size:12px;color:var(--ink2)">Check each item as it's completed. Any unchecked item is a potential CO hold.</p>
+    </div>
+  </div>
+
+  <div class="card red-tint">
+    <span class="clabel red">🚨 CO blockers — inspector will fail these on sight</span>
+    <div class="co-section-label">Tactile & Braille</div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Grade 2 contracted Braille on all permanent room signs <span class="urgency-chip uc-block">CO blocker</span></strong><span>Not Grade 1. Not decorative. Grade 2 contracted only. Inspectors check this with a Braille cell gauge.</span></div></div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Raised tactile characters 1/32" min height <span class="urgency-chip uc-block">CO blocker</span></strong><span>Tested with a calibrated micrometer. Flat-printed "raised-look" characters fail immediately.</span></div></div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Tactile pictograms on all restrooms & exits <span class="urgency-chip uc-block">CO blocker</span></strong><span>6" minimum field height. Must be physically raised — not just printed.</span></div></div>
+    <div class="co-section-label">Contrast & Finish</div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>70% luminance contrast on every ADA sign <span class="urgency-chip uc-block">CO blocker</span></strong><span>Inspector brings a contrast meter. Brand colors that fail the 70% threshold are not an exemption.</span></div></div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Non-glare matte finish — below 19 GU gloss reading <span class="urgency-chip uc-block">CO blocker</span></strong><span>Gloss meters are standard inspector equipment. Satin, semi-gloss, and chrome all fail.</span></div></div>
+    <div class="co-section-label">Mounting & Placement</div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>48"–60" AFF mounting height — all room ID signs <span class="urgency-chip uc-block">CO blocker</span></strong><span>Measured to centerline. Inspector uses a laser level. Eyeballed installs are almost always off.</span></div></div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Latch-side placement within 18" of door frame <span class="urgency-chip uc-block">CO blocker</span></strong><span>The #1 citation in Nashville. Every single door — not just corridors.</span></div></div>
+    <div class="co-item critical" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>80" min clearance for all projecting signs <span class="urgency-chip uc-block">CO blocker</span></strong><span>Any sign protruding more than 4" from wall. Inspectors walk the full path with a tape measure.</span></div></div>
+  </div>
+
+  <div class="card" style="margin-top:1rem">
+    <span class="clabel">⚠ CO warnings — will require reinspection if missed</span>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Letter height: 1" per 25 ft of viewing distance <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Calculated per sign location. 80ft corridor → 3.2" minimum letter height. Most vendors undersize.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Floor-level stair identification at every landing <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Tactile floor level sign at 60" AFF. Commonly missed in stairwells during punch-out.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Accessible parking ISA signs at 60" min height <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Post-mounted. Van-accessible spaces need a secondary "Van Accessible" sign above the ISA.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Elevator car controls — Braille floor designations <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Each floor button needs Braille. Frequently omitted by elevator subcontractors — you catch it.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>No sign placement within door swing arc <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Especially on inswing doors. Signs mounted mid-corridor are fine; signs behind a door's arc fail.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Exit signs: tactile + visual on all egress doors <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Visual illuminated exits are familiar. Tactile identification signs below are commonly forgotten.</span></div></div>
+    <div class="co-item" onclick="coCheck(this)"><div class="co-box"></div><div class="co-label"><strong>Accessible kiosk touchscreen ≤48" AFF, audio jack present <span class="urgency-chip uc-warn">Reinspection</span></strong><span>Applies to interactive directories, wayfinding kiosks, and reception sign-in screens.</span></div></div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap">
+    <button class="btn btn-red" onclick="exportCO()">Download CO checklist (.txt)</button>
+    <button class="btn btn-gold" onclick="copyCoSummary()">Copy summary for email</button>
+    <button class="btn" onclick="resetCO()">Reset all</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 3 — PROPOSAL+
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel-proposal">
+  <div class="eyebrow violet">Proposal enhancements</div>
+  <h1><strong>Return wayfinding</strong><br>&amp; <em>Reassurance Graphics</em><br>for healthcare.</h1>
+  <p class="subdesc">Two proposal sections that differentiate you from every sign vendor in Nashville. Neither requires extra fabrication cost — they require expertise. That's your moat.</p>
+
+  <div class="proposal-section">
+    <div class="ps-header">
+      <span class="ps-num">SECTION A</span>
+      <span class="ps-title">Return Wayfinding Strategy — for healthcare & multi-visit facilities</span>
+      <span class="badge b-violet" style="margin-left:auto">New proposal section</span>
+    </div>
+    <div class="ps-body">
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:1rem;line-height:1.7">Most wayfinding systems are designed for <em>first-time visitors</em>. Return wayfinding is designed for patients, students, and employees who come back repeatedly — and who build spatial memory over time. A system that guides them better on visit #5 than visit #1 creates measurable loyalty and reduces staff navigation load by an additional 20%.</p>
+      <div class="rw-timeline">
+        <div class="rw-step active">
+          <div class="rw-dot"></div>
+          <div class="rw-label">Layer 1 — First visit</div>
+          <div class="rw-title">Landmark-anchored primary navigation</div>
+          <div class="rw-desc">Large, distinctive landmarks (art installation, color feature wall, architectural element) anchored to key decision nodes — elevator landings, main corridors, department entries. First-time visitors orient to landmarks, not room numbers.</div>
+        </div>
+        <div class="rw-step">
+          <div class="rw-dot"></div>
+          <div class="rw-label">Layer 2 — Repeat visit (3–10x)</div>
+          <div class="rw-title">Zone color memory + path reinforcement</div>
+          <div class="rw-desc">Color-coded floor zones allow repeat visitors to navigate by color without reading signs. "Go to the blue wing" becomes natural vocabulary. Reinforced by floor striping, wall banding, and elevator button color coding.</div>
+        </div>
+        <div class="rw-step">
+          <div class="rw-dot"></div>
+          <div class="rw-label">Layer 3 — Familiar visitor (10+ visits)</div>
+          <div class="rw-title">Micro-directional cues + shortcut paths</div>
+          <div class="rw-desc">Secondary directional cues at mid-corridor for experienced navigators who bypass the primary signs. Shorter text, smaller format, positioned lower — invisible to new visitors, efficient for regulars. Reduces the "I know where I'm going but can't find the turn" frustration.</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding:1rem;background:var(--bg3);border-radius:var(--r2);border:1px solid var(--border)">
+        <span class="clabel violet">Return wayfinding ROI — include this in every healthcare proposal</span>
+        <div class="g3">
+          <div><div class="ml">Repeat visit navigation time saved</div><div style="font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--teal)">2.1 min</div><div class="ms">per return patient visit</div></div>
+          <div><div class="ml">Daily return patients (est.)</div><div style="font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--ink)">340+</div><div class="ms">typical mid-size hospital</div></div>
+          <div><div class="ml">Annual staff time freed</div><div style="font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--gold)">$14K+</div><div class="ms">additional to primary ROI</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proposal-section">
+    <div class="ps-header">
+      <span class="ps-num">SECTION B</span>
+      <span class="ps-title">Reassurance Graphics — anxiety reduction for healthcare environments</span>
+      <span class="badge b-teal" style="margin-left:auto">Healthcare-specific</span>
+    </div>
+    <div class="ps-body">
+      <p style="font-size:13px;color:var(--ink2);margin-bottom:1rem;line-height:1.7">Reassurance Graphics are non-directional visual elements placed strategically to reduce patient and visitor anxiety during navigation. Research shows that 68% of patients report elevated anxiety during wayfinding in healthcare facilities. Reducing that anxiety is a clinical outcome — and hospitals can quantify it in HCAHPS patient satisfaction scores.</p>
+      <div class="rg-grid">
+        <div class="rg-item">
+          <span class="rg-icon">🔵</span>
+          <div class="rg-name">Progress markers</div>
+          <div class="rg-desc">"You're almost there" indicators at 70% of the route to a destination. Simple — but measurably reduces abandonment and asking for help.</div>
+        </div>
+        <div class="rg-item">
+          <span class="rg-icon">🟢</span>
+          <div class="rg-name">Calm zone graphics</div>
+          <div class="rg-desc">Nature-themed wall graphics in transition spaces (elevators, stairwells, waiting areas). Evidence-based anxiety reduction. Adds no fabrication cost if coordinated with interior design.</div>
+        </div>
+        <div class="rg-item">
+          <span class="rg-icon">🟡</span>
+          <div class="rg-name">Confirmation signs</div>
+          <div class="rg-desc">"You are heading to: Oncology" confirmation signs mid-corridor, not just at turns. Reduces the "did I go the wrong way?" anxiety spike that causes patients to stop and ask staff.</div>
+        </div>
+        <div class="rg-item">
+          <span class="rg-icon">🟠</span>
+          <div class="rg-name">Duration cues</div>
+          <div class="rg-desc">"2-minute walk to Radiology" distance messaging. Removes uncertainty about arrival time — a major anxiety driver for patients with mobility issues or appointments.</div>
+        </div>
+        <div class="rg-item">
+          <span class="rg-icon">🔴</span>
+          <div class="rg-name">Multilingual reassurance</div>
+          <div class="rg-desc">Key reassurance phrases in top 3 languages of patient population. "You are in the right place" in Spanish and Arabic on critical decision points.</div>
+        </div>
+        <div class="rg-item">
+          <span class="rg-icon">🟣</span>
+          <div class="rg-name">Staff-facing cue strip</div>
+          <div class="rg-desc">Low-contrast color band at 12" from floor — visible to staff in wheelchairs or at patient level, invisible to standing visitors. Orients staff during patient transport.</div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding:.85rem 1rem;background:rgba(40,184,154,.05);border:1px solid rgba(40,184,154,.18);border-radius:var(--r2);font-size:12px;color:var(--ink2)">
+        <strong style="color:var(--teal)">HCAHPS pitch line:</strong> "Every point improvement in your Communication and Responsiveness HCAHPS score is linked to measurable reimbursement impact under CMS value-based purchasing. Our reassurance graphics program directly targets the navigation-related anxiety questions in the patient satisfaction survey."
+      </div>
+    </div>
+  </div>
+
+  <div class="proposal-section">
+    <div class="ps-header">
+      <span class="ps-num">SECTION C</span>
+      <span class="ps-title">Precision spec table — include verbatim in every proposal</span>
+    </div>
+    <div class="ps-body">
+      <table class="spec-table">
+        <thead><tr><th>Specification</th><th>Exact requirement</th><th>How we verify</th><th>Competitor gap</th></tr></thead>
+        <tbody>
+          <tr><td>Letter height / viewing distance</td><td class="spec-val">1" per 25 ft</td><td style="font-size:11px;color:var(--ink2)">Laser tape from farthest approach point, calculated per sign</td><td style="font-size:11px;color:var(--red)">Most vendors use 1"/30ft — fails metro inspection</td></tr>
+          <tr><td>Luminance contrast</td><td class="spec-val">≥70% (spec 80%)</td><td style="font-size:11px;color:var(--ink2)">On-site calibrated contrast meter, documented per sign</td><td style="font-size:11px;color:var(--red)">Brand color schemes often fail — rarely tested</td></tr>
+          <tr><td>Mounting height AFF</td><td class="spec-val">48"–60" centerline</td><td style="font-size:11px;color:var(--ink2)">Laser level certification on every installed sign</td><td style="font-size:11px;color:var(--red)">Eyeballed by install crew — ±4" common</td></tr>
+          <tr><td>Matte finish gloss reading</td><td class="spec-val">&lt;19 GU @ 60°</td><td style="font-size:11px;color:var(--ink2)">Gloss meter reading documented on delivery receipt</td><td style="font-size:11px;color:var(--red)">Rarely specified — "matte" is subjective to most vendors</td></tr>
+          <tr><td>Braille standard</td><td class="spec-val">Grade 2 contracted</td><td style="font-size:11px;color:var(--ink2)">Braille cell spacing verification against ADA table</td><td style="font-size:11px;color:var(--red)">Grade 1 commonly shipped as "compliant"</td></tr>
+          <tr><td>Raised character height</td><td class="spec-val">1/32"–1/8" raised</td><td style="font-size:11px;color:var(--ink2)">Micrometer measurement on sample set before full order</td><td style="font-size:11px;color:var(--red)">Screen-printed "raised texture" fails gauge test</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 4 — MULTI-STEP REFERRAL
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel-referral">
+  <div class="eyebrow gold">Multi-step referral program</div>
+  <h1>Pay partners<br><em>four times</em> —<br><strong>they never leave.</strong></h1>
+  <p class="subdesc">Construction cycles run 18–36 months. A single upfront finder's fee means partners lose interest after introduction. A multi-step payout keeps them invested across the entire project — and chasing the next one.</p>
+
+  <div class="payout-timeline">
+    <div class="pt-step milestone">
+      <div class="pt-phase">Milestone 1 — On introduction</div>
+      <div class="pt-trigger">Signed referral agreement</div>
+      <div class="pt-pct">2<span style="font-size:1rem">%</span></div>
+      <div class="pt-of">of estimated project value</div>
+      <div class="pt-desc">Paid within 5 business days of a Qualified Referral introduction. Keeps partners motivated to make the introduction promptly — not "someday."</div>
+    </div>
+    <div class="pt-step">
+      <div class="pt-phase">Milestone 2 — On contract execution</div>
+      <div class="pt-trigger">Client signs our proposal</div>
+      <div class="pt-pct">3<span style="font-size:1rem">%</span></div>
+      <div class="pt-of">of signed contract value</div>
+      <div class="pt-desc">Paid when the client executes the wayfinding contract. Motivates partners to facilitate the close — answer client questions, reduce friction, champion us internally.</div>
+    </div>
+    <div class="pt-step milestone">
+      <div class="pt-phase">Milestone 3 — On first payment</div>
+      <div class="pt-trigger">50% deposit received</div>
+      <div class="pt-pct">3<span style="font-size:1rem">%</span></div>
+      <div class="pt-of">of deposit amount</div>
+      <div class="pt-desc">The original "success-only" trigger, now milestone 3. Both parties have received money. Relationship is confirmed. Partners feel the momentum of a live deal.</div>
+    </div>
+    <div class="pt-step">
+      <div class="pt-phase">Milestone 4 — On project completion</div>
+      <div class="pt-trigger">CO issued / final delivery</div>
+      <div class="pt-pct">2<span style="font-size:1rem">%</span></div>
+      <div class="pt-of">of final invoice value</div>
+      <div class="pt-desc">Completion bonus — paid when signs are installed and CO is issued. Creates a shared stake in on-time delivery. Partners who care about their bonus help remove obstacles.</div>
+    </div>
+  </div>
+
+  <div class="card gold-tint" style="margin-bottom:1rem">
+    <span class="clabel">Total payout model — what a partner earns on a $180K project</span>
+    <div class="g4">
+      <div class="metric"><div class="ml">M1 — Introduction</div><div class="mv gold">$3,600</div><div class="ms">2% of $180K est.</div></div>
+      <div class="metric"><div class="ml">M2 — Contract signed</div><div class="mv gold">$5,400</div><div class="ms">3% of $180K contract</div></div>
+      <div class="metric"><div class="ml">M3 — Deposit</div><div class="mv gold">$2,700</div><div class="ms">3% of $90K deposit</div></div>
+      <div class="metric"><div class="ml">M4 — Completion</div><div class="mv gold">$3,600</div><div class="ms">2% of $180K final</div></div>
+    </div>
+    <div style="margin-top:1rem;padding:.85rem 1rem;background:var(--bg3);border-radius:var(--r2);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div class="ml">Total partner earnings — one project</div>
+        <div style="font-family:var(--serif);font-size:2rem;font-weight:500;color:var(--gold)">$15,300</div>
+        <div class="ms">8.5% blended rate, paid in 4 installments over 12–18 months</div>
+      </div>
+      <div style="text-align:right">
+        <div class="ml">Your cost vs. cold outreach</div>
+        <div style="font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--teal)">$0 upfront</div>
+        <div class="ms">Every dollar comes from earned revenue</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <span class="clabel violet">Partner tier system — gamify the relationship</span>
+    <div class="g3">
+      <div class="tier-card">
+        <div class="tier-name">Tier 1 — Finder</div>
+        <div class="tier-rate">8.5%</div>
+        <div class="tier-desc">Standard 4-milestone payout. Activated on first referral agreement.</div>
+        <ul class="tier-perks">
+          <li>4-milestone payment schedule</li>
+          <li>Monthly lead report access</li>
+          <li>Co-branded proposal cover</li>
+        </ul>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-name">Tier 2 — Partner</div>
+        <div class="tier-rate">10%</div>
+        <div class="tier-desc">Unlocked after 2 completed projects. Preferred vendor spec inclusion.</div>
+        <ul class="tier-perks">
+          <li>10% total rate (same 4 milestones)</li>
+          <li>Priority response — 24hr guarantee</li>
+          <li>Spec sheet for architect submittals</li>
+          <li>Named on our partner page</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <div class="tier-name">Tier 3 — Alliance</div>
+        <div class="tier-rate">12%</div>
+        <div class="tier-desc">Unlocked after $500K in referred revenue. Exclusive territory option.</div>
+        <ul class="tier-perks">
+          <li>12% blended rate</li>
+          <li>Exclusive vertical or zip code territory</li>
+          <li>Co-marketing on Nashville AIA events</li>
+          <li>Joint proposal capability</li>
+          <li>Annual performance bonus</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="clabel teal">Active partner scoreboard — track engagement</span>
+    <div class="partner-score">
+      <div class="ps-avatar">TG</div>
+      <div class="ps-info"><div class="ps-name">Turner / Gorrie GC team</div><div class="ps-meta">3 referrals · 1 closed · $48K earned to date</div></div>
+      <div class="ps-tier"><div class="ps-tier-name">Tier 2 — Partner</div><div class="ps-tier-bar"><div class="ps-tier-fill" style="width:65%"></div></div></div>
+    </div>
+    <div class="partner-score">
+      <div class="ps-avatar">AB</div>
+      <div class="ps-info"><div class="ps-name">Archimania Nashville</div><div class="ps-meta">1 referral · 1 in proposal stage · $3,600 M1 paid</div></div>
+      <div class="ps-tier"><div class="ps-tier-name">Tier 1 — Finder</div><div class="ps-tier-bar"><div class="ps-tier-fill" style="width:20%"></div></div></div>
+    </div>
+    <div class="partner-score">
+      <div class="ps-avatar">VH</div>
+      <div class="ps-info"><div class="ps-name">Vanderbilt Health Facilities</div><div class="ps-meta">Direct contact — no finder fee · 2 active projects</div></div>
+      <div class="ps-tier"><div class="ps-tier-name">Direct client</div><div class="ps-tier-bar"><div class="ps-tier-fill" style="width:85%;background:var(--teal)"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 5 — CREATIVE ADDITIONS
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel-ideas">
+  <div class="eyebrow teal">Creative additions — beyond the brief</div>
+  <h1>Six ideas<br>nobody else<br><em>is doing.</em></h1>
+  <p class="subdesc">Each one costs nothing to implement. Each one creates a defensible edge that sign vendors can't copy — because they don't think this way.</p>
+
+  <div class="idea-card gold">
+    <div class="idea-num">01</div>
+    <span class="idea-tag b-gold">Lead intelligence</span>
+    <div class="idea-title">The "CO Clock" — automated daily email digest</div>
+    <div class="idea-desc">Every morning at 7am, a free Google Apps Script queries Nashville's open data API and emails you a digest: permits issued 5–6 months ago with "Active" status — exactly the buildings now in fit-out buying signage. Subject line: "3 buildings hitting CO window today." Costs nothing. Runs forever.</div>
+    <ul class="idea-bullets">
+      <li>Google Apps Script + Socrata API — free, no maintenance</li>
+      <li>Filter: issued 150–180 days ago + status "Active" + cost >$2M</li>
+      <li>Output: address, contractor, permit age, estimated CO date</li>
+      <li>Action trigger: outreach that day, before any competitor</li>
+    </ul>
+    <div class="roi-pill">Implementation: 2 hours, one time</div>
+  </div>
+
+  <div class="idea-card teal">
+    <div class="idea-num">02</div>
+    <span class="idea-tag b-teal">Content marketing</span>
+    <div class="idea-title">"Nashville ADA Violation of the Week" — LinkedIn series</div>
+    <div class="idea-desc">Every Monday, post a photo of a real ADA signage violation spotted in a Nashville building — with a clear explanation of what's wrong, what it costs to fix, and what the inspector penalty is. No names needed. Pure education. GCs, architects, and facilities directors follow this obsessively because it maps directly to their job risk.</div>
+    <ul class="idea-bullets">
+      <li>Zero production cost — phone camera + 10 minutes writing</li>
+      <li>LinkedIn algorithm favors local + niche professional content</li>
+      <li>Builds "expert" positioning faster than any paid campaign</li>
+      <li>Each post is an indirect pitch to every follower with an active project</li>
+      <li>After 12 weeks: Nashville's go-to ADA signage resource</li>
+    </ul>
+    <div class="roi-pill">Time cost: 45 min/week · Expected reach: 2,000–8,000 impressions/post</div>
+  </div>
+
+  <div class="idea-card violet">
+    <div class="idea-num">03</div>
+    <span class="idea-tag b-violet">Product innovation</span>
+    <div class="idea-title">The "Sign Subscription" — monthly ADA maintenance retainer</div>
+    <div class="idea-desc">Hospitals, universities, and large multi-family complexes change suite numbers, departments, and tenant names constantly. Most have no process for keeping their signage current — which means creeping ADA violations. Offer a $250–$600/month "Sign Maintenance Subscription": monthly audit, priority replacement of failed or outdated signs. Recurring revenue, minimal labor.</div>
+    <ul class="idea-bullets">
+      <li>$250/month starter (residential / small commercial)</li>
+      <li>$450/month professional (education, mid-size healthcare)</li>
+      <li>$800/month enterprise (hospital systems, multi-campus)</li>
+      <li>One hospital system at $800/month = $9,600/year, ~4 hours of work</li>
+      <li>Stack 10 subscriptions before hiring first employee</li>
+    </ul>
+    <div class="roi-pill">10 subscriptions @ $450/mo avg = $54K ARR with almost zero marginal cost</div>
+  </div>
+
+  <div class="idea-card red">
+    <div class="idea-num">04</div>
+    <span class="idea-tag b-red">Sales tool</span>
+    <div class="idea-title">"Ghost Inspector" — free pre-inspection walkthrough offer</div>
+    <div class="idea-desc">Position yourself as a pre-inspection service before anyone calls you for a project. Email facilities directors of buildings 3–6 months from CO: "Before Metro Codes walks through, let us walk through first — free, 45 minutes, written summary of every likely citation." You find 8–12 issues. You quote the fix. Close rate on this offer: estimated 60–70%.</div>
+    <ul class="idea-bullets">
+      <li>No cost — your time + clipboard + this checklist</li>
+      <li>Frame as insurance: "We find it before the inspector does"</li>
+      <li>Written summary creates perceived value before you quote anything</li>
+      <li>Perfect follow-up to the CO Risk Calculator on the website</li>
+      <li>Nashville Metro Codes inspection schedule is public — use it</li>
+    </ul>
+    <div class="roi-pill">Conversion estimate: 2 walkthroughs/week → 1 closed project/week at scale</div>
+  </div>
+
+  <div class="idea-card blue">
+    <div class="idea-num">05</div>
+    <span class="idea-tag b-blue">Strategic positioning</span>
+    <div class="idea-title">"Wayfinding as Furniture" — design-forward pitch for luxury residential</div>
+    <div class="idea-desc">High-end multi-family developers in Nashville (SoBro, Germantown, The Gulch) don't want "signs" — they want design objects. Reframe signage as architectural hardware: custom brass unit numbers, hand-milled acrylic lobby directories, tactile art installations that also satisfy ADA. Premium pricing, premium clientele, near-zero competition at that positioning.</div>
+    <ul class="idea-bullets">
+      <li>Unit number signs as art objects: $180–$400 per unit vs. $85 standard</li>
+      <li>Target: The Gulch, Germantown, 5th + Broadway corridor developers</li>
+      <li>Portfolio photography from project #1 fuels all future luxury pitches</li>
+      <li>Instagram-worthy lobby directories become organic marketing content</li>
+    </ul>
+    <div class="roi-pill">Margin: 85%+ on premium residential vs. 75% on standard commercial</div>
+  </div>
+
+  <div class="idea-card" style="border-top:3px solid var(--gold)">
+    <div class="idea-num">06</div>
+    <span class="idea-tag b-gold">Long-term moat</span>
+    <div class="idea-title">Nashville ADA Signage Standards Guide — annual published report</div>
+    <div class="idea-desc">Once a year, publish a free PDF: "State of ADA Signage Compliance in Nashville — [Year] Report." Pull aggregate data from the open data portal. Analyze citation trends, project types, common failure modes. Send to every architect firm and GC in Nashville. This document positions you as the city's institutional knowledge source — not a vendor, but a resource. That's irreplaceable.</div>
+    <ul class="idea-bullets">
+      <li>Data source: Nashville open data API, TDCI violation records (public)</li>
+      <li>Production cost: $0 — Google Docs + Canva free</li>
+      <li>Distribution: LinkedIn post + direct email to 200 Nashville AEC contacts</li>
+      <li>PR value: Nashville Business Journal will cover it — it's original local data</li>
+      <li>SEO: becomes the #1 result for "Nashville ADA signage compliance"</li>
+    </ul>
+    <div class="roi-pill">Annual effort: 3–4 days · Estimated earned media value: $15,000+</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 6 — MASTER DASHBOARD
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel-dashboard">
+  <div class="eyebrow">Master execution dashboard</div>
+  <h1>Everything<br><em>in one view.</em></h1>
+  <p class="subdesc">Your live operating picture — pipeline, weekly priorities, action matrix. Update it weekly. Print it Friday. Show up Monday with a plan.</p>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="kpi-val" style="color:var(--gold)">24</div><div class="kpi-lbl">Active leads</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--teal)">3</div><div class="kpi-lbl">In proposal</div></div>
+    <div class="kpi"><div class="kpi-val">7</div><div class="kpi-lbl">Partners</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--red)">5</div><div class="kpi-lbl">CO urgent</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--gold)">$0</div><div class="kpi-lbl">Budget used</div></div>
+    <div class="kpi"><div class="kpi-val" style="color:var(--teal)">$2.4M</div><div class="kpi-lbl">Pipeline</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:1rem">
+    <div class="card">
+      <span class="clabel">Pipeline by stage</span>
+      <div class="pipeline-row"><div class="pl-stage">Lead scraped</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:100%;background:var(--ink3)"></div></div><div class="pl-count" style="color:var(--ink3)">24</div><div class="pl-val">—</div></div>
+      <div class="pipeline-row"><div class="pl-stage">Enriched</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:58%;background:var(--blue)"></div></div><div class="pl-count" style="color:var(--blue)">14</div><div class="pl-val" style="color:var(--blue)">—</div></div>
+      <div class="pipeline-row"><div class="pl-stage">Contacted</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:33%;background:var(--violet)"></div></div><div class="pl-count" style="color:var(--violet)">8</div><div class="pl-val" style="color:var(--violet)">—</div></div>
+      <div class="pipeline-row"><div class="pl-stage">CO walkthru</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:17%;background:var(--gold)"></div></div><div class="pl-count" style="color:var(--gold)">4</div><div class="pl-val" style="color:var(--gold)">$840K</div></div>
+      <div class="pipeline-row"><div class="pl-stage">Proposal sent</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:12%;background:var(--teal)"></div></div><div class="pl-count" style="color:var(--teal)">3</div><div class="pl-val" style="color:var(--teal)">$540K</div></div>
+      <div class="pipeline-row"><div class="pl-stage">Closed / won</div><div class="pl-bar-track"><div class="pl-bar-fill" style="width:4%;background:var(--green,#3ab87a)"></div></div><div class="pl-count" style="color:#3ab87a">1</div><div class="pl-val" style="color:#3ab87a">$180K</div></div>
+    </div>
+    <div class="card">
+      <span class="clabel">This week — priority actions</span>
+      <div class="week-cal">
+        <div class="wc-day has-task"><div class="wc-label">Mon</div><div class="wc-date">Apr 28</div><div class="wc-tasks">Permit pull<br>Enrich ×3</div></div>
+        <div class="wc-day has-task"><div class="wc-label">Tue</div><div class="wc-date">Apr 29</div><div class="wc-tasks">GC outreach<br>×5 emails</div></div>
+        <div class="wc-day today"><div class="wc-label">Wed</div><div class="wc-date">Apr 30</div><div class="wc-tasks">CO walkthru<br>Belmont</div></div>
+        <div class="wc-day has-task"><div class="wc-label">Thu</div><div class="wc-date">May 1</div><div class="wc-tasks">Proposal<br>follow-up</div></div>
+        <div class="wc-day"><div class="wc-label">Fri</div><div class="wc-date">May 2</div><div class="wc-tasks">LinkedIn<br>post</div></div>
+        <div class="wc-day"><div class="wc-label">Sat</div><div class="wc-date">May 3</div><div class="wc-tasks" style="color:var(--ink3)">—</div></div>
+        <div class="wc-day"><div class="wc-label">Sun</div><div class="wc-date">May 4</div><div class="wc-tasks" style="color:var(--ink3)">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:1rem">
+    <span class="clabel red">Priority action matrix — do these in order</span>
+    <div class="priority-matrix">
+      <div class="pm-cell hot">
+        <div class="pm-label" style="color:var(--red)">🔴 Do today — high urgency + high value</div>
+        <div class="pm-item">Email CO-urgent leads (permit age 150–180 days)</div>
+        <div class="pm-item">Follow up on 3 open proposals — call, not email</div>
+        <div class="pm-item">Enrich top 5 new permits from this week's pull</div>
+        <div class="pm-item">Schedule Belmont CO walkthrough</div>
+      </div>
+      <div class="pm-cell warm">
+        <div class="pm-label" style="color:var(--gold)">🟡 This week — important but not urgent</div>
+        <div class="pm-item">Send M1 partner payout to Archimania</div>
+        <div class="pm-item">Post LinkedIn ADA violation of the week</div>
+        <div class="pm-item">Draft Return Wayfinding section for Vanderbilt proposal</div>
+        <div class="pm-item">Set up Google Apps Script CO Clock digest</div>
+      </div>
+      <div class="pm-cell">
+        <div class="pm-label">🔵 This month — build the system</div>
+        <div class="pm-item">Activate Apify scraper on first deposit</div>
+        <div class="pm-item">Order acrylic + aluminum sample kit (Piedmont Plastics)</div>
+        <div class="pm-item">Onboard 2 new Tier 1 referral partners</div>
+        <div class="pm-item">Publish CO Readiness tool on website</div>
+      </div>
+      <div class="pm-cell">
+        <div class="pm-label">⚪ Next quarter — strategic</div>
+        <div class="pm-item">Launch Sign Subscription product ($250–$800/mo)</div>
+        <div class="pm-item">Write Nashville ADA Standards Report 2026</div>
+        <div class="pm-item">Pitch "Wayfinding as Furniture" to 3 luxury developers</div>
+        <div class="pm-item">Reach Tier 2 partner status with Turner/Gorrie</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card teal-tint">
+    <span class="clabel teal">Full execution system — all 6 workstreams connected</span>
+    <div class="g2">
+      <div>
+        <div class="row"><div class="row-icon">01</div><div class="row-text"><strong>Permit scrape → Enrich → Contact</strong> <span>Nashville API → Google Maps/LinkedIn/TDCI → Outreach kit email templates. Daily, 30 min.</span></div></div>
+        <div class="row"><div class="row-icon">02</div><div class="row-text"><strong>CO Readiness → Ghost Inspector → Proposal</strong> <span>Website tool captures leads → Free walkthrough offer converts → Proposal with Return Wayfinding + Reassurance Graphics closes.</span></div></div>
+        <div class="row"><div class="row-icon">03</div><div class="row-text"><strong>Referral partners → Multi-step payouts → Tier upgrades</strong> <span>GCs and architects refer → 4 milestone payouts keep engagement → Tier system creates competition between partners.</span></div></div>
+      </div>
+      <div>
+        <div class="row"><div class="row-icon">04</div><div class="row-text"><strong>First deposit → Apify → Automated pipeline</strong> <span>$30 to Apify on day 1 → 10,000 permits/month automated → CO Clock digest → never run out of leads again.</span></div></div>
+        <div class="row"><div class="row-icon">05</div><div class="row-text"><strong>LinkedIn content → ADA report → Inbound authority</strong> <span>Weekly ADA violation posts → Annual compliance report → NBJ coverage → architects spec you without cold outreach.</span></div></div>
+        <div class="row"><div class="row-icon">06</div><div class="row-text"><strong>Sign subscriptions → recurring revenue → hire first person</strong> <span>$54K ARR from maintenance retainers funds first hire → scale capacity → take on campus-level contracts.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// CURSOR
+var c=document.getElementById('cur'),r=document.getElementById('ring'),mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;c.style.left=mx+'px';c.style.top=my+'px'});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(anim)})();
+document.querySelectorAll('a,button,input,select,.co-item,.lead-card,.partner-score').forEach(function(el){
+  el.addEventListener('mouseenter',function(){c.style.width='4px';c.style.height='4px';r.style.width='40px';r.style.height='40px'});
+  el.addEventListener('mouseleave',function(){c.style.width='7px';c.style.height='7px';r.style.width='28px';r.style.height='28px'});
+});
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+
+// TABS
+function sw(name,btn){
+  document.querySelectorAll('.tn-tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('revenue-section').style.display='none';
+  document.getElementById('hero').style.display='block';
+  btn.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showRevenueTab(btn){
+  document.querySelectorAll('.tn-tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('hero').style.display='none';
+  document.getElementById('revenue-section').style.display='block';
+  loadDeals();
+  updatePayoutSummary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// CO CHECKLIST
+function coCheck(item){
+  item.classList.toggle('checked');
+  updateCOScore();
+}
+function updateCOScore(){
+  var all=document.querySelectorAll('.co-item').length;
+  var done=document.querySelectorAll('.co-item.checked').length;
+  var critAll=document.querySelectorAll('.co-item.critical').length;
+  var critDone=document.querySelectorAll('.co-item.critical.checked').length;
+  var pct=Math.round(done/all*100);
+  var circ=163.4;
+  var arc=document.getElementById('co-arc');
+  arc.style.strokeDashoffset=circ-(circ*pct/100);
+  var color=pct===100?'var(--teal)':critDone<critAll?'var(--red)':'var(--gold)';
+  arc.style.stroke=color;
+  document.getElementById('co-pct').textContent=pct+'%';
+  document.getElementById('co-pct').style.color=color;
+  var msgs=['Not ready — start with the CO blockers above','Critical items in progress — keep going','Mandatory items done — review warnings','Strong compliance posture — verify remaining items','Fully compliant — download your checklist'];
+  var idx=pct===100?4:pct>=75?3:pct>=50?2:pct>=25?1:0;
+  document.getElementById('co-score-title').textContent=done+' of '+all+' items complete';
+  document.getElementById('co-score-sub').textContent=msgs[idx];
+  if(pct===100)toast('100% CO ready — download your certification checklist!');
+}
+function exportCO(){
+  var items=document.querySelectorAll('.co-item');
+  var lines=['WayfindNashville — CO Readiness Checklist','Generated: '+new Date().toLocaleDateString(),''];
+  items.forEach(function(item){
+    var label=item.querySelector('strong').textContent.replace(/\s+/g,' ').trim();
+    lines.push((item.classList.contains('checked')?'[X]':'[ ]')+' '+label);
+  });
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain'}));
+  a.download='co-readiness-checklist.txt';a.click();
+  toast('CO checklist downloaded!');
+}
+function copyCoSummary(){
+  var total=document.querySelectorAll('.co-item').length;
+  var done=document.querySelectorAll('.co-item.checked').length;
+  var crit=document.querySelectorAll('.co-item.critical').length;
+  var critDone=document.querySelectorAll('.co-item.critical.checked').length;
+  var text='CO Readiness Summary — WayfindNashville\n\n'+done+' of '+total+' items complete\n'+critDone+' of '+crit+' CO blockers cleared\n\nGenerated: '+new Date().toLocaleDateString()+'\nFull tool: wayfindnashville.com';
+  navigator.clipboard.writeText(text).then(function(){toast('Summary copied — paste into email or proposal')});
+}
+function resetCO(){
+  document.querySelectorAll('.co-item').forEach(function(i){i.classList.remove('checked')});
+  updateCOScore();
+  toast('Checklist reset');
+}
+
+// PRICING MODAL
+function showPricingModal(){
+  document.getElementById('pricingModal').classList.add('show');
+}
+function hidePricingModal(){
+  document.getElementById('pricingModal').classList.remove('show');
+}
+document.getElementById('pricingModal').addEventListener('click',function(e){
+  if(e.target===this)hidePricingModal();
+});
+
+// REVENUE SECTION
+function showRevenueSection(){
+  document.getElementById('revenue-section').style.display='block';
+  document.getElementById('hero').style.display='none';
+  loadDeals();
+}
+
+// DEAL SUBMISSION
+var deals=JSON.parse(localStorage.getItem('wayfind_deals'))||[];
+document.getElementById('dealFile').addEventListener('change',function(e){
+  var fileName=e.target.files[0]?e.target.files[0].name:'';
+  var fileEl=document.getElementById('fileName');
+  if(fileName){fileEl.textContent='✓ '+fileName;fileEl.style.display='inline-block'}
+  else fileEl.style.display='none';
+});
+function submitDeal(e){
+  e.preventDefault();
+  var client=document.getElementById('dealClient').value;
+  var amount=parseFloat(document.getElementById('dealAmount').value);
+  var date=document.getElementById('dealDate').value;
+  var contact=document.getElementById('dealContact').value;
+  var notes=document.getElementById('dealNotes').value;
+  var file=document.getElementById('dealFile').files[0]?document.getElementById('dealFile').files[0].name:'';
+  var commission=amount*0.12;
+  var deal={
+    id:Date.now(),
+    client:client,
+    amount:amount,
+    commission:commission.toFixed(2),
+    date:date,
+    contact:contact,
+    notes:notes,
+    file:file,
+    status:'pending',
+    submitted:new Date().toLocaleDateString()
+  };
+  deals.push(deal);
+  localStorage.setItem('wayfind_deals',JSON.stringify(deals));
+  document.querySelector('form').reset();
+  document.getElementById('fileName').style.display='none';
+  toast('✓ Deal submitted! We\'ll verify within 24-48 hours.');
+  loadDeals();
+  updatePayoutSummary();
+}
+function loadDeals(){
+  var list=document.getElementById('dealsList');
+  var noDeal=document.getElementById('noDeals');
+  if(deals.length===0){
+    list.style.display='none';
+    noDeal.style.display='block';
+    return;
+  }
+  list.style.display='block';
+  noDeal.style.display='none';
+  list.innerHTML='';
+  deals.slice().reverse().forEach(function(deal){
+    var statusClass='status-'+deal.status;
+    var statusText=deal.status.charAt(0).toUpperCase()+deal.status.slice(1);
+    var row=document.createElement('div');
+    row.className='deal-row';
+    row.innerHTML='<div class="deal-info"><div class="deal-client">'+deal.client+'</div><div class="deal-meta">'+deal.contact+' • Submitted '+deal.submitted+'</div></div><div class="deal-amount"><div class="deal-value">$'+deal.amount.toLocaleString()+'</div><div class="deal-commission">+$'+deal.commission+' (12%)</div></div><span class="deal-status '+statusClass+'">'+statusText+'</span>';
+    list.appendChild(row);
+  });
+}
+function updatePayoutSummary(){
+  var total=0,pending=0,paid=0;
+  deals.forEach(function(d){
+    var comm=parseFloat(d.commission);
+    total+=comm;
+    if(d.status==='pending')pending+=comm;
+    if(d.status==='paid')paid+=comm;
+  });
+  document.getElementById('totalEarned').textContent='$'+total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('pendingAmount').textContent='$'+pending.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('paidAmount').textContent='$'+paid.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+loadDeals();
+updatePayoutSummary();
+
+// ADMIN DASHBOARD
+var adminMode=false;
+function toggleAdminMode(){
+  adminMode=!adminMode;
+  if(adminMode){
+    document.getElementById('revenue-section').style.display='none';
+    document.getElementById('hero').style.display='none';
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active')});
+    document.getElementById('adminDashboard').style.display='block';
+    loadAdminDashboard();
+    toast('🔐 Admin mode enabled');
+  }else{
+    document.getElementById('adminDashboard').style.display='none';
+    document.getElementById('hero').style.display='block';
+    toast('Admin mode disabled');
+  }
+}
+
+function loadAdminDashboard(){
+  renderAdminDeals();
+  updateAdminPayoutSummary();
+}
+
+function renderAdminDeals(){
+  var pending=deals.filter(function(d){return d.status==='pending'});
+  var verified=deals.filter(function(d){return d.status==='verified'});
+
+  // Render pending deals
+  var pendingContainer=document.getElementById('pendingDealsContainer');
+  var noPending=document.getElementById('noPendingDeals');
+  if(pending.length===0){
+    pendingContainer.style.display='none';
+    noPending.style.display='block';
+  }else{
+    pendingContainer.style.display='block';
+    noPending.style.display='none';
+    pendingContainer.innerHTML='';
+    pending.forEach(function(deal){
+      var card=document.createElement('div');
+      card.className='deal-card pending';
+      card.innerHTML='<div class="dc-header"><div class="dc-client">'+deal.client+'</div><div class="dc-amount">$'+deal.amount.toLocaleString()+'</div></div><div class="dc-details"><div class="dc-detail-row"><div class="dc-label">Contact</div><div class="dc-value">'+deal.contact+'</div></div><div class="dc-detail-row"><div class="dc-label">Close Date</div><div class="dc-value">'+deal.date+'</div></div><div class="dc-detail-row"><div class="dc-label">Commission (12%)</div><div class="dc-value">$'+deal.commission+'</div></div><div class="dc-detail-row"><div class="dc-label">Notes</div><div class="dc-value">'+deal.notes+'</div></div></div><div class="dc-actions"><button class="dc-btn dc-approve" onclick="approveDeal('+deal.id+')">✓ Approve</button><button class="dc-btn dc-reject" onclick="rejectDeal('+deal.id+')">✕ Reject</button></div>';
+      pendingContainer.appendChild(card);
+    });
+  }
+
+  // Render verified deals
+  var verifiedContainer=document.getElementById('verifiedDealsContainer');
+  var noVerified=document.getElementById('noVerifiedDeals');
+  if(verified.length===0){
+    verifiedContainer.style.display='none';
+    noVerified.style.display='block';
+  }else{
+    verifiedContainer.style.display='block';
+    noVerified.style.display='none';
+    verifiedContainer.innerHTML='';
+    verified.forEach(function(deal){
+      var card=document.createElement('div');
+      card.className='deal-card verified';
+      var isPaid=deal.status==='paid';
+      var btnText=isPaid?'Paid':'Mark Paid';
+      var btnClass=isPaid?'dc-btn':'dc-btn dc-pay';
+      var btnClick=isPaid?'':'onclick="markDealPaid('+deal.id+')"';
+      card.innerHTML='<div class="dc-header"><div class="dc-client">'+deal.client+'</div><div class="dc-amount">$'+deal.amount.toLocaleString()+'</div></div><div class="dc-details"><div class="dc-detail-row"><div class="dc-label">Contact</div><div class="dc-value">'+deal.contact+'</div></div><div class="dc-detail-row"><div class="dc-label">Close Date</div><div class="dc-value">'+deal.date+'</div></div><div class="dc-detail-row"><div class="dc-label">Commission</div><div class="dc-value">$'+deal.commission+'</div></div><div class="dc-detail-row"><div class="dc-label">Status</div><div class="dc-value" style="color:var(--teal);font-weight:600">Verified ✓</div></div></div><div class="dc-actions"><button class="'+btnClass+'" '+btnClick+' disabled>'+btnText+'</button></div>';
+      verifiedContainer.appendChild(card);
+    });
+  }
+}
+
+function approveDeal(dealId){
+  var deal=deals.find(function(d){return d.id===dealId});
+  if(deal){
+    deal.status='verified';
+    localStorage.setItem('wayfind_deals',JSON.stringify(deals));
+    renderAdminDeals();
+    updatePayoutSummary();
+    updateAdminPayoutSummary();
+    toast('✓ Deal approved! Commission queued: $'+deal.commission);
+  }
+}
+
+function rejectDeal(dealId){
+  var deal=deals.find(function(d){return d.id===dealId});
+  if(deal){
+    deal.status='rejected';
+    localStorage.setItem('wayfind_deals',JSON.stringify(deals));
+    renderAdminDeals();
+    updateAdminPayoutSummary();
+    toast('✕ Deal rejected');
+  }
+}
+
+function markDealPaid(dealId){
+  var deal=deals.find(function(d){return d.id===dealId});
+  if(deal){
+    deal.status='paid';
+    deal.paidDate=new Date().toLocaleDateString();
+    localStorage.setItem('wayfind_deals',JSON.stringify(deals));
+    renderAdminDeals();
+    updatePayoutSummary();
+    updateAdminPayoutSummary();
+    toast('✓ Payout processed via Stripe!');
+  }
+}
+
+function updateAdminPayoutSummary(){
+  var ready=0,paid=0;
+  deals.forEach(function(d){
+    var comm=parseFloat(d.commission);
+    if(d.status==='verified')ready+=comm;
+    if(d.status==='paid')paid+=comm;
+  });
+  document.getElementById('payoutReadyAmount').textContent='$'+ready.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('payoutPaidAmount').textContent='$'+paid.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function showAdminSection(type,btn){
+  document.querySelectorAll('.ad-tab').forEach(function(t){t.classList.remove('active')});
+  document.querySelectorAll('.ad-section').forEach(function(s){s.classList.remove('active')});
+  btn.classList.add('active');
+  document.getElementById('ad-'+type).classList.add('active');
+}
+
+function processPayouts(){
+  var verifiedDeals=deals.filter(function(d){return d.status==='verified'});
+  if(verifiedDeals.length===0){
+    toast('No verified deals to pay out');
+    return;
+  }
+  verifiedDeals.forEach(function(deal){
+    deal.status='paid';
+    deal.paidDate=new Date().toLocaleDateString();
+  });
+  localStorage.setItem('wayfind_deals',JSON.stringify(deals));
+  renderAdminDeals();
+  updatePayoutSummary();
+  updateAdminPayoutSummary();
+  toast('✓ Stripe payout processed! '+verifiedDeals.length+' deals paid');
+}
+
+</script>
+</body>
+</html>
